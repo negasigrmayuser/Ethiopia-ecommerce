@@ -1,5 +1,5 @@
 import React from 'react'
-import { Route, Routes } from 'react-router'
+import { Route, Routes, useLocation } from 'react-router'
 import Navbar from './components/Navbar'
 import Home from './pages/Home'
 import ProductList from './pages/ProductList'
@@ -9,25 +9,36 @@ import ProductDetaile from './pages/ProductDetaile'
 import Footer from './components/Footer'
 import Register from './pages/Register'
 import Login from './pages/Login'
+import ProtectedRoute from './routes/ProtectedRoute'
+ProtectedRoute
 
 
 
 
 const App = () => {
-   
+   const location=useLocation();
+
+   const isAuthPage=
+          location.pathname==="/login" ||
+          location.pathname==="/register"
+
   return (
     <div>
       
-      <Navbar/> 
+      {!isAuthPage && <Navbar/>} 
+      {/* <Navbar/> */}
       <Routes>
           <Route element={<Home/>} path='/' />
           <Route element={<ProductList />} path='/products'/>
-          <Route element={<Cart/>} path='/cart'/>
+          <Route element={<ProtectedRoute> 
+                              <Cart/>
+                          </ProtectedRoute> } path='/cart'/>
+                          
           <Route element={<ProductDetaile/>} path='/products/:id'/> 
           <Route element={<Register/>} path='/register'/>
           <Route path="/login" element={<Login />} />
       </Routes>
-      <Footer/>
+      {!isAuthPage && <Footer/>}
       
     </div>
   )

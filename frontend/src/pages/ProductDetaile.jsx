@@ -1,20 +1,33 @@
 
 import React, { useContext, useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import CartContext from '../context/CartContext'
 import api from '../services/api'
 import '../style/ProductDetaile.css'
+import AuthContext from '../context/AuthContext'
 
 const ProductDetaile = () => {
 
     const { addToCart } = useContext(CartContext)
-
+    const {isAuthenticated}=useContext(AuthContext)
     const { id } = useParams()
 
     // Product API states
     const [product, setProduct] = useState(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
+    const navigate=useNavigate()
+    const location=useLocation();
+    
+    //check is authounticated
+  const handleAddproduct=()=>{
+     if(!isAuthenticated){
+      navigate("/login",{state :{from:location}});
+      return
+     }
+     addToCart(product)
+  }
+
 
     // Fetch one product from backend
     useEffect(() => {
@@ -148,7 +161,7 @@ const ProductDetaile = () => {
                     {/* Add to Cart */}
                     <button
                         className="details-add-cart"
-                        onClick={() => addToCart(product)}
+                        onClick={handleAddproduct}
                         disabled={product.stock <= 0}
                     >
                         {product.stock > 0

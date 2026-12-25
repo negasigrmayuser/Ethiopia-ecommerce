@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createContext } from "react";
 
 
-const CartContext=createContext()
+const CartContext=createContext();
 
 export function CartProvider({children}) {
 
@@ -14,9 +14,11 @@ export function CartProvider({children}) {
         return saveCart ? JSON.parse(saveCart) :[];
     })
      //to get save cart
+
     useEffect(()=>{
        localStorage.setItem("cart",JSON.stringify(cartItems))
     },[cartItems])
+
        //add To Cart
    function addToCart(product){
     setCartItems((prviouseItem)=>{
@@ -31,7 +33,9 @@ export function CartProvider({children}) {
         ]
 
     })
-   }
+  }
+
+   
    
    // Remove Cart
    function removeFromCart(productId){

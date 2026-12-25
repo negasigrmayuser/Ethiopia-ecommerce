@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from "react";
-import { getCurrentUser, loginUser } from "../services/authService";
+import { getCurrentUser, loginUser, logOutUser } from "../services/authService";
 
 const AuthContext =createContext();
 
@@ -13,6 +13,11 @@ const login=async(userData)=>{
     const data=await loginUser(userData);
     setUser(data.user);
     return data;
+}
+
+const logout=async()=>{
+    await logOutUser();
+    setUser(null);
 }
 
     useEffect(()=>{
@@ -30,15 +35,17 @@ const login=async(userData)=>{
      checkAuth();
     },[])
 
+
     // Temporary testing
-console.log("Current user:", user);
+//console.log("Current user:", user);
     return (
         <AuthContext.Provider value={{user,
                                       setUser,
                                       loading,
                                       setLoading,
                                       isAuthenticated,
-                                      login}}>
+                                      login,
+                                      logout}}>
             {children}
         </AuthContext.Provider>
     )

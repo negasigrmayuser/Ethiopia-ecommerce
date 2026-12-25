@@ -1,10 +1,23 @@
 import React, { useContext } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import CartContext from '../context/CartContext'
 import '../style/ProductCard.css'
-const ProductCard = ({ product }) => {
+import AuthContext from '../context/AuthContext'
 
+const ProductCard = ({ product }) => {
+  
+  const navigate=useNavigate();
   const { addToCart } = useContext(CartContext)
+  const {isAuthenticated}=useContext(AuthContext)
+  
+  
+  const handleAddproduct=()=>{
+     if(!isAuthenticated){
+      navigate("/login");
+      return
+     }
+     addToCart(product)
+  }
 
   return (
     <article className="product-card">
@@ -17,7 +30,7 @@ const ProductCard = ({ product }) => {
             {product.badge}
           </span>
         )}
-{/* `http://localhost:3000${product.image}`} */}
+         {/* `http://localhost:3000${product.image}`} */}
         <Link to={`/products/${product._id}`}>
           <img
             src={`http://localhost:8000${product.image}` || "/placeholder.png"} 
@@ -50,10 +63,10 @@ const ProductCard = ({ product }) => {
 
           <button
             className="add-cart-btn"
-            onClick={() => addToCart(product)}
-            disabled={product.stock <0}
+            onClick={handleAddproduct}
+            disabled={product.stock <=0}
           >
-            {product.stock <0
+            {product.stock <= 0
               ? 'Out of Stock'
               : 'Add to Cart'}
           </button>
