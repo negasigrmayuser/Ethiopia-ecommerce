@@ -6,12 +6,12 @@ const allowedFields = [
   "price",
   "category",
   "stock",
-  //"image"
+  "image"
 ];
 
 const requiredFields = [
   "name",
-  //"description",
+  "description",
   "price",
   "category",
   "stock"

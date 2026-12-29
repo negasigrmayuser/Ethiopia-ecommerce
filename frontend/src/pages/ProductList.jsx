@@ -3,6 +3,7 @@ import ProductCard from '../components/ProductCard'
 import '../style/ProductList.css'
 import { useEffect } from 'react'
 import api from '../services/api.js'
+import Loading from '../components/Loading.jsx'
 
 
 
@@ -51,10 +52,9 @@ useEffect(()=>{
     fetchProducts();
 },[])
 
- if(loading){
-    return <h1>Loading Products...</h1>
- }
-
+if(loading){
+    return <Loading message='Loading products...'/>
+}
  if(error){
     return <h1>Error:{error}</h1>
  }

@@ -5,12 +5,12 @@ import Home from './pages/Home'
 import ProductList from './pages/ProductList'
 import Cart from './pages/Cart'
 import ProductDetaile from './pages/ProductDetaile'
-// import { products } from './data/products'
+//import { products } from './data/products'
 import Footer from './components/Footer'
 import Register from './pages/Register'
 import Login from './pages/Login'
 import ProtectedRoute from './routes/ProtectedRoute'
-ProtectedRoute
+
 
 
 

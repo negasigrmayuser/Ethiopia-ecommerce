@@ -10,7 +10,6 @@ const Navbar = () => {
 
   const { totalItem } = useContext(CartContext);
   const { logout, user, isAuthenticated } = useContext(AuthContext);
-
   const navigate = useNavigate();
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -24,7 +23,6 @@ const Navbar = () => {
     try {
       setLoggingOut(true);
       closeMenu();
-
       await logout();
 
       navigate('/login', { replace: true });
@@ -74,6 +72,7 @@ const Navbar = () => {
 
         {isAuthenticated ? (
           <>
+           
             <span className="welcome-user">
               Hi, {user?.name}
             </span>
@@ -109,13 +108,14 @@ const Navbar = () => {
         </button>
 
       </div>
-
+   
       {/* Mobile Overlay */}
       <div
         className={`mobile-overlay ${menuOpen ? 'show' : ''}`}
         onClick={closeMenu}
       />
-
+      
+      
       {/* Mobile Sidebar */}
       <aside className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
 
@@ -146,7 +146,7 @@ const Navbar = () => {
           </NavLink>
 
           <NavLink to="/cart" className={linkClass} onClick={closeMenu}>
-            Cart ({totalItem})
+            Cart : ({totalItem})
           </NavLink>
 
           {!isAuthenticated ? (
@@ -197,11 +197,11 @@ export default Navbar;
 
 //   const navigate=useNavigate()
 
-//   const closeMenu=()=>{
+//   const closeMenu = () => {
 //       setMenuOpen(false)
 //   }
 
-//  const handlogout=async()=>{
+// const handlogout=async()=>{
 //   try {
 //    await logout()
 //     closeMenu();

@@ -1,6 +1,7 @@
 import React, { useContext } from 'react'
 import AuthContext from '../context/AuthContext'
 import { Navigate, useLocation } from 'react-router';
+import Loading from '../components/Loading';
 
 
 const ProtectedRoute = ({children}) => {
@@ -9,7 +10,8 @@ const ProtectedRoute = ({children}) => {
   const location=useLocation();
 
   if(loading){
-    return <p>Checking authentication...</p>
+    
+    return <Loading message='Checking authentication...'/>
   }
 
   if(!isAuthenticated){

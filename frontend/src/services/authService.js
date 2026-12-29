@@ -19,6 +19,6 @@ export const getCurrentUser =async()=>{
  // to logoutCurrent user
 export const logOutUser =async()=>{
    const response=await api.post("/auth/logout")
-
    return response.data
 }
+
