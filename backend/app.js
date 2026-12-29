@@ -13,8 +13,8 @@ const app=express()
 
 // Allow requests from our React frontend wit its cookies
 app.use(cors({
-  //origin: process.env.CLIENT_URL,
-  origin: "http://localhost:5173",
+  origin: process.env.CLIENT_URL,
+  //origin: "http://localhost:5173",
   credentials:true
 }))
 
