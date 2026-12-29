@@ -5,6 +5,7 @@ import CartContext from '../context/CartContext'
 import api from '../services/api'
 import '../style/ProductDetaile.css'
 import AuthContext from '../context/AuthContext'
+import Loading from '../components/Loading'
 
 const ProductDetaile = () => {
 
@@ -67,7 +68,7 @@ const ProductDetaile = () => {
 
     // Loading state
     if (loading) {
-        return <h1>Loading product...</h1>
+        return <Loading/>
     }
 
     // Error state
